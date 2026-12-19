@@ -138,12 +138,15 @@ Manual workflows tested in the browser:
 
 ## AI development experience
 
-The initial project scaffold was generated with Claude (Anthropic). I then reviewed, ran and tested the code myself. I used **CodeZero**, the Frigga Cloud VS Code extension, for the tasks below.
+The initial project scaffold was generated with Claude (Anthropic). I then ran, tested and reviewed it myself and can explain it. I used **CodeZero**, the Frigga Cloud VS Code extension, for the four tasks below.
 
-**FILL IN:** write only what you actually did, in your own words. Include anything that did not work.
-
-| # | Task | What I asked / did in CodeZero | What I verified myself | Outcome |
+| # | Task | What I asked CodeZero | What I verified myself | Outcome |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| 1 | Understand the login flow | Asked how login works and which files and functions are involved | Searched `jwt.sign`, `jwt.verify` and `bcrypt.compare` in `server/src/app.js` and `localStorage` in `client/src/main.jsx` | The answer matched the code |
+| 2 | Trace "add application" end to end | Asked it to trace the feature from the Add button to the database | Followed the path by hand through `Dashboard.jsx`, `api.js`, `vite.config.js`, `app.js`, `logic.js` and `models.js` | Matched, except it said `run()` makes the API call, when `save()` passes the call into `run()` |
+| 3 | Data privacy between users | Asked how one user is prevented from seeing or deleting another user's applications | Found `user: req.userId` in the create, list, update and delete code | The answer matched; ownership is enforced on the server |
+| 4 | Review for bugs and weak points | Asked for the top 3 edge cases or bugs in `Dashboard.jsx` and `logic.js` | Checked each point against the code | Duplicate submission is a real weakness (listed as a known limitation). I rejected the date-format point because `en-CA` produced correct `YYYY-MM-DD` dates in my testing |
+
+**Limitation:** CodeZero reported the repository as "not indexed", so it used file search instead of its code graph for these answers.
+
+**Changes made by me:** I added a Clear button to the search box in `Dashboard.jsx` and tested it in the browser. This was not done through CodeZero.
