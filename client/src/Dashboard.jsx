@@ -60,6 +60,7 @@ export default function Dashboard({ name, onLogout }) {
       <h2>Applications</h2>
       <div className="row">
         <input placeholder="Search company or role" aria-label="Search" value={search} onChange={(e) => setSearch(e.target.value)} />
+        {search && <button type="button" className="link" onClick={() => setSearch('')}>Clear</button>}
         <select aria-label="Filter by status" value={filter} onChange={(e) => setFilter(e.target.value)}><option>All</option>{options}</select>
       </div>
       {!items && !error && <p>Loading…</p>}
